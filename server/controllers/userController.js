@@ -15,7 +15,6 @@ export async function getStatus(req, res) {
 }
 
 // Search Users
-
 export async function searchUsers(req, res) {
   try {
     const query = req.params.query;
@@ -32,6 +31,10 @@ export async function searchUsers(req, res) {
     };
 
     const total = await Users.countDocuments(searchQuery);
+    const users = await Users.find(searchQuery)
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit);
 
     res.json({
       users,
@@ -39,11 +42,6 @@ export async function searchUsers(req, res) {
       totalPages: Math.ceil(total / limit),
       totalUsers: total,
     });
-
-    const users = await Users.find(searchQuery)
-      .sort({ createdAt: -1 })
-      .skip(skip)
-      .limit(limit);
   } catch (error) {
     res.status(500).json({ message: "Error fetching", error: error.message });
   }
