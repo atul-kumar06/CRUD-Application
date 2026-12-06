@@ -82,7 +82,6 @@ export async function getUserById(req, res) {
 }
 
 // create user
-
 export async function createUsers(req, res) {
   try {
     const { name, email, status, phone } = req.body;
@@ -109,6 +108,39 @@ export async function createUsers(req, res) {
     res
       .status(201)
       .json({ user, message: "record has been saved in database" });
+  } catch (error) {
+    res.status(500).json({ message: "Error fetching", error: error.message });
+  }
+}
+
+// Update User
+export async function updateUser(req, res) {
+  try {
+    const { name, email, phone, status } = req.body;
+    if (!email) {
+      const exists = await Users.find({ email, _id: { $ne: req.params.id } });
+      if (exists) {
+        return res.status(400).json({ message: "Email alreday exists" });
+      }
+    }
+    const user = await Users.findByIdAndUpdate(
+      req.params.id,
+      { name, email, phone, status },
+      { new: true, runValidators: true },
+    );
+    if (!user) return res.status(404).json({ message: "User not found" });
+    res.json(user);
+  } catch (error) {
+    res.status(500).json({ message: "Error fetching", error: error.message });
+  }
+}
+
+// Delete User
+export async function deleteUser(req, res) {
+  try {
+    const user = await Users.findByIdAndDelete(req.params.id);
+    if (!user) return res.status(404).json({ message: "User not existed" });
+    res.json({ message: "User deleted successfully", success: true });
   } catch (error) {
     res.status(500).json({ message: "Error fetching", error: error.message });
   }
