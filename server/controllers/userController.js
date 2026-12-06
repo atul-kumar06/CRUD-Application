@@ -29,7 +29,6 @@ export async function searchUsers(req, res) {
         { status: { $regex: query, $options: "i" } },
       ],
     };
-
     const total = await Users.countDocuments(searchQuery);
     const users = await Users.find(searchQuery)
       .sort({ createdAt: -1 })
@@ -42,6 +41,41 @@ export async function searchUsers(req, res) {
       totalPages: Math.ceil(total / limit),
       totalUsers: total,
     });
+  } catch (error) {
+    res.status(500).json({ message: "Error fetching", error: error.message });
+  }
+}
+
+// Get users
+export async function getAllUsers(req, res) {
+  try {
+    const query = req.params.query;
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 10;
+    const skip = (page - 1) * limit;
+    const total = await Users.countDocuments();
+    const users = await Users.find()
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit);
+
+    res.json({
+      users,
+      currentPages: page,
+      totalPages: Math.ceil(total / limit),
+      totalUsers: total,
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Error fetching", error: error.message });
+  }
+}
+
+// Get single users
+export async function getUserById(req, res) {
+  try {
+    const user = await Users.findById(req.params.id);
+    if (!user) return res.json(404).json({ message: "user not found" });
+    res.json(user);
   } catch (error) {
     res.status(500).json({ message: "Error fetching", error: error.message });
   }
