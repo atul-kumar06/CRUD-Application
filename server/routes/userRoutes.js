@@ -17,5 +17,5 @@ router.get("/:id", getUserById);
 router.get("/", getAllUsers);
 router.post("/", createUsers);
 router.put("/:id", updateUser);
-router.delete("./:id", deleteUser);
+router.delete("/:id", deleteUser);
 export default router;

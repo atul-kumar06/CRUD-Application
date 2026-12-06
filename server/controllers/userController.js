@@ -66,7 +66,9 @@ export async function getAllUsers(req, res) {
       totalUsers: total,
     });
   } catch (error) {
-    res.status(500).json({ message: "Error fetching", error: error.message });
+    res
+      .status(500)
+      .json({ message: "Error fetching all users", error: error.message });
   }
 }
 
@@ -77,7 +79,9 @@ export async function getUserById(req, res) {
     if (!user) return res.json(404).json({ message: "user not found" });
     res.json(user);
   } catch (error) {
-    res.status(500).json({ message: "Error fetching", error: error.message });
+    res
+      .status(500)
+      .json({ message: "Error fetching defined user", error: error.message });
   }
 }
 
@@ -109,7 +113,9 @@ export async function createUsers(req, res) {
       .status(201)
       .json({ user, message: "record has been saved in database" });
   } catch (error) {
-    res.status(500).json({ message: "Error fetching", error: error.message });
+    res
+      .status(500)
+      .json({ message: "Error creating users", error: error.message });
   }
 }
 
@@ -131,7 +137,9 @@ export async function updateUser(req, res) {
     if (!user) return res.status(404).json({ message: "User not found" });
     res.json(user);
   } catch (error) {
-    res.status(500).json({ message: "Error fetching", error: error.message });
+    res
+      .status(500)
+      .json({ message: "Error updating users", error: error.message });
   }
 }
 
@@ -142,6 +150,8 @@ export async function deleteUser(req, res) {
     if (!user) return res.status(404).json({ message: "User not existed" });
     res.json({ message: "User deleted successfully", success: true });
   } catch (error) {
-    res.status(500).json({ message: "Error fetching", error: error.message });
+    res
+      .status(500)
+      .json({ message: "Error deleting user", error: error.message });
   }
 }
