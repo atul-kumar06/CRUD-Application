@@ -80,3 +80,36 @@ export async function getUserById(req, res) {
     res.status(500).json({ message: "Error fetching", error: error.message });
   }
 }
+
+// create user
+
+export async function createUsers(req, res) {
+  try {
+    const { name, email, status, phone } = req.body;
+
+    if (!name || !email || !phone) {
+      return res
+        .status(400)
+        .json({ message: "Name,email and phone number are required" });
+    }
+
+    const existingEntry = await Users.findOne({ email });
+
+    if (existingEntry) {
+      return res.status(400).json({ message: "User already exists" });
+    }
+    const user = new Users({
+      name,
+      email,
+      phone,
+      status: status || "Active",
+    });
+
+    await user.save();
+    res
+      .status(201)
+      .json({ user, message: "record has been saved in database" });
+  } catch (error) {
+    res.status(500).json({ message: "Error fetching", error: error.message });
+  }
+}
