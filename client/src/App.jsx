@@ -1,5 +1,6 @@
 import { Plus, User, Users } from "lucide-react";
 import StatsCards from "./components/StatsCards";
+import SearchBar from "./components/SearchBar";
 
 const App = () => {
   return (
@@ -23,7 +24,10 @@ const App = () => {
       </header>
       {/* Main */}
       <main className=" max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <StatsCards />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <StatsCards />
+        </div>
+        <SearchBar />
       </main>
     </div>
   );
