@@ -1,6 +1,8 @@
 import { Plus, User, Users } from "lucide-react";
 import StatsCards from "./components/StatsCards";
 import SearchBar from "./components/SearchBar";
+import UsersTable from "./components/UsersTable";
+import UserModel from "./components/UserModel";
 
 const App = () => {
   return (
@@ -28,6 +30,8 @@ const App = () => {
           <StatsCards />
         </div>
         <SearchBar />
+        <UsersTable />
+        <UserModel />
       </main>
     </div>
   );
